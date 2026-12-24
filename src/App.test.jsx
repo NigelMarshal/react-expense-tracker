@@ -138,3 +138,12 @@ test("says in which year an expense was added when another year is shown", () =>
     "Lunch was added to 2019."
   );
 });
+
+test("shows the total of the year shown", () => {
+  render(<App />);
+  expect(screen.getByText("Total for 2021: 5092 AED")).toBeTruthy();
+
+  addExpense({ title: "Pen", amount: "0.1", date: "2022-06-15" });
+  addExpense({ title: "Ink", amount: "0.2", date: "2022-06-15" });
+  expect(screen.getByText("Total for 2022: 0.3 AED")).toBeTruthy();
+});
