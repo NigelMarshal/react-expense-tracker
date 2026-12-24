@@ -8,6 +8,8 @@ import {
 } from "@testing-library/react";
 import App from "./App";
 
+const EXPENSES_KEY = "expense-tracker-expenses";
+
 afterEach(() => {
   cleanup();
   localStorage.clear();
@@ -77,4 +79,51 @@ test.each([
 
   expect(screen.getByRole("button", { name: "Add Expense" })).toBeTruthy();
   expect(shownTitles()).toEqual(["GTX 3090", "Standing Desk"]);
+});
+
+test("keeps the expenses after a reload, on the same day in another time zone", () => {
+  vi.stubEnv("TZ", "Asia/Dubai");
+  const page = render(<App />);
+  addExpense({ title: "New Year", amount: "5", date: "2022-01-01" });
+  page.unmount();
+
+  vi.stubEnv("TZ", "America/New_York");
+  render(<App />);
+  expect(shownTitles()).toEqual(["New Year"]);
+  expect(screen.getByText("01")).toBeTruthy();
+  pickYear("2021");
+  expect(shownTitles()).toEqual(["GTX 3090", "Standing Desk"]);
+});
+
+test.each(["{oops", "null", "42", "[]", '[null, {"id": "a"}]'])(
+  "shows the example expenses when the stored data is %s",
+  (stored) => {
+    localStorage.setItem(EXPENSES_KEY, stored);
+    render(<App />);
+    expect(shownTitles()).toEqual(["GTX 3090", "Standing Desk"]);
+  }
+);
+
+test("skips a broken stored expense and keeps the good ones", () => {
+  const good = { id: "a", title: "Good", amount: 5, date: "2022-06-15" };
+  localStorage.setItem(
+    EXPENSES_KEY,
+    JSON.stringify([
+      { ...good, id: "b", date: "soon" },
+      { ...good, id: "c", amount: "5" },
+      good,
+    ])
+  );
+  render(<App />);
+  expect(shownTitles()).toEqual(["Good"]);
+});
+
+test("keeps an expense that another tab added", () => {
+  render(<App />);
+  const otherTab = [
+    { id: "a", title: "Other tab", amount: 5, date: "2022-06-15" },
+  ];
+  localStorage.setItem(EXPENSES_KEY, JSON.stringify(otherTab));
+  addExpense({ title: "This tab", amount: "5", date: "2022-06-16" });
+  expect(shownTitles()).toEqual(["This tab", "Other tab"]);
 });
