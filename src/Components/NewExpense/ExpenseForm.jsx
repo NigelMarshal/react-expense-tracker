@@ -25,7 +25,8 @@ const ExpenseForm = (props) => {
     const expenseData = {
       title: enteredTitle,
       amount: +enteredAmount,
-      date: new Date(enteredDate),
+      //Without a time the date is read as UTC, a day early in the Americas
+      date: new Date(`${enteredDate}T00:00`),
     };
     //Reset form fields after submission
     props.onSaveExpenseData(expenseData);
@@ -60,7 +61,8 @@ const ExpenseForm = (props) => {
           <input
             type="date"
             min="2019-01-01"
-            max="2022-12-31"
+            max={`${new Date().getFullYear()}-12-31`}
+            required
             value={enteredDate}
             onChange={dateChangeHandler}
           />
