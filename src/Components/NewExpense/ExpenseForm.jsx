@@ -39,16 +39,18 @@ const ExpenseForm = (props) => {
     <form onSubmit={submitHandler}>
       <div className="new-expense__controls">
         <div className="new-expense__control">
-          <label>Title</label>
+          <label htmlFor="expense-title">Title</label>
           <input
+            id="expense-title"
             type="text"
             value={enteredTitle}
             onChange={titleChangeHandler}
           />
         </div>
         <div className="new-expense__control">
-          <label>Amount</label>
+          <label htmlFor="expense-amount">Amount</label>
           <input
+            id="expense-amount"
             type="number"
             min="0.01"
             step="0.01"
@@ -57,8 +59,9 @@ const ExpenseForm = (props) => {
           />
         </div>
         <div className="new-expense__control">
-          <label>Date</label>
+          <label htmlFor="expense-date">Date</label>
           <input
+            id="expense-date"
             type="date"
             min="2019-01-01"
             max={`${new Date().getFullYear()}-12-31`}

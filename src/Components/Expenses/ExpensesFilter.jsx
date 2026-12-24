@@ -10,8 +10,12 @@ const ExpensesFilter = (props) => {
   return (
     <div className="expenses-filter">
       <div className="expenses-filter__control">
-        <label>Filter by year</label>
-        <select onChange={dropdownChangeHandler} value={props.selected}>
+        <label htmlFor="expenses-year">Filter by year</label>
+        <select
+          id="expenses-year"
+          onChange={dropdownChangeHandler}
+          value={props.selected}
+        >
           {props.years.map((year) => (
             <option key={year} value={year}>
               {year}
