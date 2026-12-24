@@ -43,6 +43,9 @@ const ExpenseForm = (props) => {
           <input
             id="expense-title"
             type="text"
+            required
+            pattern=".*\S.*"
+            title="A title that is not only spaces"
             value={enteredTitle}
             onChange={titleChangeHandler}
           />
@@ -54,6 +57,7 @@ const ExpenseForm = (props) => {
             type="number"
             min="0.01"
             step="0.01"
+            required
             value={enteredAmount}
             onChange={amountChangeHandler}
           />

@@ -65,3 +65,16 @@ test("keeps the entered day west of London", () => {
   expect(item.getByText("January")).toBeTruthy();
   expect(item.getByText("01")).toBeTruthy();
 });
+
+test.each([
+  ["title", { title: "", amount: "5", date: "2022-06-15" }],
+  ["title of only spaces", { title: "  ", amount: "5", date: "2022-06-15" }],
+  ["amount", { title: "Lunch", amount: "", date: "2022-06-15" }],
+  ["date", { title: "Lunch", amount: "5", date: "" }],
+])("does not save an expense with an empty %s", (_, expense) => {
+  render(<App />);
+  addExpense(expense);
+
+  expect(screen.getByRole("button", { name: "Add Expense" })).toBeTruthy();
+  expect(shownTitles()).toEqual(["GTX 3090", "Standing Desk"]);
+});
