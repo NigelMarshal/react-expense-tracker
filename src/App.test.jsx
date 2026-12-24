@@ -1,0 +1,67 @@
+import { afterEach, expect, test, vi } from "vitest";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
+import App from "./App";
+
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+  vi.unstubAllEnvs();
+});
+
+const addExpense = ({ title, amount, date }) => {
+  fireEvent.click(screen.getByRole("button", { name: "Add New Expense" }));
+  fireEvent.change(screen.getByLabelText("Title"), {
+    target: { value: title },
+  });
+  fireEvent.change(screen.getByLabelText("Amount"), {
+    target: { value: amount },
+  });
+  fireEvent.change(screen.getByLabelText("Date"), { target: { value: date } });
+  fireEvent.click(screen.getByRole("button", { name: "Add Expense" }));
+};
+
+const pickYear = (year) =>
+  fireEvent.change(screen.getByLabelText("Filter by year"), {
+    target: { value: year },
+  });
+
+const shownTitles = () =>
+  screen
+    .queryAllByRole("listitem")
+    .map((item) => within(item).getByRole("heading").textContent);
+
+test("adds an expense and shows it in its year", () => {
+  render(<App />);
+  addExpense({ title: "Lunch", amount: "50.25", date: "2022-06-15" });
+
+  expect(shownTitles()).toEqual(["Lunch"]);
+  expect(screen.getByText("50.25 AED")).toBeTruthy();
+  expect(screen.queryByLabelText("Title")).toBeNull();
+});
+
+test("shows only the expenses of the picked year", () => {
+  render(<App />);
+  expect(shownTitles()).toEqual(["GTX 3090", "Standing Desk"]);
+
+  pickYear("2019");
+  expect(shownTitles()).toEqual(["Car Insurance"]);
+});
+
+test("keeps the entered day west of London", () => {
+  vi.stubEnv("TZ", "America/New_York");
+  expect(new Date(2022, 0, 1).getTimezoneOffset()).toBe(300);
+
+  render(<App />);
+  addExpense({ title: "New Year", amount: "5", date: "2022-01-01" });
+
+  expect(shownTitles()).toEqual(["New Year"]);
+  const item = within(screen.getByRole("listitem"));
+  expect(item.getByText("January")).toBeTruthy();
+  expect(item.getByText("01")).toBeTruthy();
+});
