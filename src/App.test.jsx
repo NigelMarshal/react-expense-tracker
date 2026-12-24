@@ -127,3 +127,14 @@ test("keeps an expense that another tab added", () => {
   addExpense({ title: "This tab", amount: "5", date: "2022-06-16" });
   expect(shownTitles()).toEqual(["This tab", "Other tab"]);
 });
+
+test("says in which year an expense was added when another year is shown", () => {
+  render(<App />);
+  pickYear("2020");
+  addExpense({ title: "Lunch", amount: "5", date: "2019-06-15" });
+
+  expect(shownTitles()).toEqual(["PS7"]);
+  expect(screen.getByRole("status").textContent).toBe(
+    "Lunch was added to 2019."
+  );
+});

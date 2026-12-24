@@ -36,3 +36,12 @@
   .new-expense button.alternative:active {
     background-color: #ddb3f8;
   }
+
+  .new-expense__status {
+    margin: 1rem 0 0;
+    overflow-wrap: anywhere;
+  }
+
+  .new-expense__status:empty {
+    margin: 0;
+  }

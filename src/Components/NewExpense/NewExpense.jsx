@@ -4,6 +4,7 @@ import "./NewExpense.css";
 
 const NewExpense = (props) => {
   const [isEditing, setIsEditing] = useState(false);
+  const [lastAdded, setLastAdded] = useState(null);
 
   const saveExpenseDataHandler = (enteredExpenseData) => {
     const expenseData = {
@@ -11,9 +12,11 @@ const NewExpense = (props) => {
       id: Math.random().toString(),
     };
     props.onAddExpense(expenseData);
+    setLastAdded(expenseData);
     setIsEditing(false);
   };
   const startEditingHandler = () => {
+    setLastAdded(null);
     setIsEditing(true);
   };
 
@@ -31,6 +34,11 @@ const NewExpense = (props) => {
           onCancel={stopEditingHandler}
         />
       )}
+      {/* The filter may show another year: say where the expense went */}
+      <p className="new-expense__status" role="status">
+        {lastAdded &&
+          `${lastAdded.title} was added to ${lastAdded.date.getFullYear()}.`}
+      </p>
     </div>
   );
 };
