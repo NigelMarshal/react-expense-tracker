@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Expenses from "./Components/Expenses/Expenses";
 import NewExpense from "./Components/NewExpense/NewExpense";
+import { loadExpenses, saveExpenses } from "./expensesStorage";
 
 const DUMMY_EXPENSES = [
   {
@@ -30,11 +31,12 @@ const DUMMY_EXPENSES = [
 ];
 
 const App = () => {
-  const [expenses, setExpenses] = useState(DUMMY_EXPENSES);
+  const [expenses, setExpenses] = useState(() => loadExpenses(DUMMY_EXPENSES));
   const addExpenseHandler = (expense) => {
-    setExpenses((prevExpenses) => {
-      return [expense, ...prevExpenses];
-    });
+    //Read the stored list again: another tab may have added to it
+    const nextExpenses = [expense, ...loadExpenses(expenses)];
+    setExpenses(nextExpenses);
+    saveExpenses(nextExpenses);
   };
   return (
     <div>

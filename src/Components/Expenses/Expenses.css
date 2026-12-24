@@ -5,3 +5,10 @@
     width: 50rem;
     max-width: 95%;
   }
+
+  .expenses__total {
+    color: white;
+    font-weight: bold;
+    margin: 0 0 1rem;
+    padding: 0 1rem;
+  }
