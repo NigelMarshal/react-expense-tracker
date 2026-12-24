@@ -7,10 +7,20 @@ import ExpensesList from "./ExpensesList";
 import ExpensesChart from "./ExpensesChart";
 
 const Expenses = (props) => {
-  //Set state for a default year/filtered year
-  const [filteredYear, setFilteredYear] = useState("2021");
-  const filterChangeHandler = (selectedYear) => {
-    setFilteredYear(selectedYear);
+  const expenseYears = props.items.map((expense) => expense.date.getFullYear());
+  const newestExpenseYear = Math.max(...expenseYears);
+  const lastYear = Math.max(newestExpenseYear, new Date().getFullYear());
+  const firstYear = Math.min(...expenseYears);
+  //Every year from the newest to the oldest, as options for the filter
+  const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) =>
+    (lastYear - i).toString()
+  );
+
+  //Until the user picks a year, show the newest year that has expenses
+  const [selectedYear, setSelectedYear] = useState(null);
+  const filteredYear = selectedYear ?? newestExpenseYear.toString();
+  const filterChangeHandler = (year) => {
+    setSelectedYear(year);
   };
   //Render out items based on filtered year
   const filteredExpenses = props.items.filter((expense) => {
@@ -20,6 +30,7 @@ const Expenses = (props) => {
   return (
     <Card className="expenses">
       <ExpensesFilter
+        years={years}
         selected={filteredYear}
         onChangeFilter={filterChangeHandler}
       />
