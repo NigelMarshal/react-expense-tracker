@@ -12,5 +12,3 @@ Just clone this repo (you need Node 20.19+, 22.13+ or 24+)
 run `npm install` for the dependencies
 
 and then `npm start` to boot up local server at http://localhost:5173
-
-`npm test` runs the tests (they need Node 22.22.2+ or 24.15+)
