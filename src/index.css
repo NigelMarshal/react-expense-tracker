@@ -1,4 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+/* Without the loose accents in the file: a letter it lacks, such as ź, then comes whole from the next font */
+@font-face {
+  font-family: 'Noto Sans JP';
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/noto-sans-jp/files/noto-sans-jp-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-FF, U+152-153, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2122;
+}
+
+@font-face {
+  font-family: 'Noto Sans JP';
+  font-weight: 700;
+  font-display: swap;
+  src: url('@fontsource/noto-sans-jp/files/noto-sans-jp-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-FF, U+152-153, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2122;
+}
 
 * {
   box-sizing: border-box;
